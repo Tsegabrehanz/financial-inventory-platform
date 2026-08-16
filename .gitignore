@@ -1,0 +1,9 @@
+# Backend
+finventory-backend/target/
+
+# Frontend
+finventory-frontend/node_modules/
+finventory-frontend/dist/
+
+# OS
+.DS_Store

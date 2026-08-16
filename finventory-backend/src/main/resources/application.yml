@@ -1,0 +1,53 @@
+spring:
+  application:
+    name: finventory-backend
+
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:finventory}
+    username: ${DB_USERNAME:finventory_app}
+    password: ${DB_PASSWORD:CHANGE_ME}
+
+  jpa:
+    hibernate:
+      # Convenient for first run/demo. For a real deployment, switch to
+      # "validate" and manage schema changes explicitly (e.g. Flyway),
+      # same recommendation as this project's earlier Jakarta EE sibling.
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 5MB
+
+server:
+  port: ${SERVER_PORT:8081}
+
+app:
+  jwt:
+    # MUST be overridden via the APP_JWT_SECRET environment variable in
+    # any real deployment - this default exists only so the app can boot
+    # locally without extra setup. Needs to be at least 256 bits (32+
+    # chars) for HMAC-SHA256.
+    secret: ${APP_JWT_SECRET:this-is-a-development-only-secret-change-it-before-any-real-deployment}
+    expiration-minutes: ${APP_JWT_EXPIRATION_MINUTES:120}
+
+  approval:
+    # Transactions at or above this amount require explicit ADMIN/
+    # SUPER_ADMIN approval (by someone other than whoever recorded it)
+    # before counting toward dashboard totals. See BR-004 in this
+    # project's SRS: "Transaction >= threshold -> Manager Approval".
+    threshold: ${APP_APPROVAL_THRESHOLD:1000}
+
+  currency:
+    # Used when a create/import request omits a currency. Does NOT imply
+    # automatic conversion between currencies - see the multi-currency
+    # note in the backend README. ISO 4217 code, e.g. EUR, USD, GBP.
+    default: ${APP_DEFAULT_CURRENCY:EUR}
+
+logging:
+  level:
+    com.example.finventory: INFO
